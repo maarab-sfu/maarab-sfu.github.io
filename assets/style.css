@@ -77,29 +77,42 @@ nav a:hover,.social a:hover,.foot a:hover,.profiles a:hover { color:var(--blue) 
 .social .icon { width:23px; height:23px }
 .social .scholar { width:26px; height:26px }
 
-/* The 3D stage has a fixed aspect ratio even if JavaScript is disabled. */
-.viewer { width:107%; justify-self:center; min-width:0; user-select:none }
-.stage { position:relative; isolation:isolate; aspect-ratio:5/4 }
-.stage:before { content:""; position:absolute; inset:-5% -1%; z-index:-1; background:radial-gradient(#cddbf5 .85px,transparent 1px) center / 17px 17px; mask-image:radial-gradient(ellipse,#000 30%,transparent 72%) }
-.stage img,.stage canvas { width:100%; mix-blend-mode:multiply }
-.stage canvas { display:none; touch-action:pan-y; cursor:grab }
-.stage canvas:active { cursor:grabbing }
-.ready .stage img { display:none }
-.ready canvas { display:block }
-.corner { position:absolute; width:16px; height:16px; border:solid #86a9f0; pointer-events:none; border-width:0 }
-.tl { top:7%; left:10%; border-width:1.5px 0 0 1.5px }
-.tr { top:7%; right:10%; border-width:1.5px 1.5px 0 0 }
-.bl { bottom:7%; left:10%; border-width:0 0 1.5px 1.5px }
-.br { bottom:7%; right:10%; border-width:0 1.5px 1.5px 0 }
-.viewer figcaption,.drag-tip,.modes,[data-reset] { display:flex; align-items:center }
-.viewer figcaption { visibility:hidden; justify-content:center; gap:14px; color:#5a6c88; font-size:12px; line-height:1.3; margin-top:-4px; position:relative }
-.viewer.ready figcaption { visibility:visible }
-.drag-tip { gap:5px }
-.modes { background:var(--pale); padding:3px; border-radius:9px; border:1px solid var(--line) }
-.modes button { min-height:30px; padding:0 12px; border-radius:6px; color:#445673 }
-.modes button[aria-pressed=true] { background:white; color:var(--blue); box-shadow:0 1px 4px #152a5426; text-shadow:0 0 .4px currentColor }
-.modes button:hover,[data-reset]:hover { color:var(--blue) }
-[data-reset] { justify-content:center; width:32px; height:34px; font-size:15px }
+/* The original and edited panels from RDIAS, Figure 1. Without JavaScript
+   both panels remain visible in full, side by side. */
+.research-example { width:94%; min-width:0; justify-self:end }
+.comparison { position:relative; aspect-ratio:4/3; display:flex; border-radius:18px; overflow:hidden; background:#eaf3fa; user-select:none }
+.lake { position:relative; flex:1; min-width:0 }
+.lake img { width:100%; height:100%; object-fit:cover; object-position:center 55%; pointer-events:none }
+.lake span { position:absolute; top:18px; padding:7px 12px; background:#0b1935bd; border:1px solid #ffffff63; border-radius:7px; color:white; font-size:13px; line-height:1.25; letter-spacing:-.01em; backdrop-filter:blur(10px) }
+.original span { left:18px }
+.edited span { right:18px }
+.interactive .lake { position:absolute; inset:0 }
+.interactive .original { clip-path:inset(0 calc(100% - var(--split)) 0 0); z-index:1 }
+.interactive .edited span { z-index:2 }
+.comparison input { position:absolute; margin:0; inset:0; width:100%; height:100%; z-index:4; opacity:0; cursor:ew-resize; touch-action:pan-y; appearance:none }
+.comparison input::-webkit-slider-thumb { appearance:none; width:1px; height:1px }
+.comparison input::-moz-range-thumb { border:0; width:1px; height:1px }
+.comparison:has(input:focus-visible) { outline:3px solid var(--blue); outline-offset:5px }
+.divider { display:none; position:absolute; z-index:3; pointer-events:none; top:0; bottom:0; width:2px; left:var(--split); transform:translateX(-50%); background:white; box-shadow:0 0 8px #0b19354d }
+.interactive .divider { display:block }
+.divider span { position:absolute; top:50%; left:50%; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:white; color:var(--ink); transform:translate(-50%,-50%); box-shadow:0 2px 12px #07173440 }
+.divider svg { width:24px; height:24px }
+.comparison:hover .divider span,.comparison:focus-within .divider span { color:var(--blue) }
+.research-example figcaption { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:14px; color:var(--muted); font-size:13px; align-items:center }
+.research-example .link { gap:5px; font-size:inherit }
+@media (max-width:970px) {
+  .comparison { aspect-ratio:1 }
+  .research-example .link span { display:none }
+  .lake span { font-size:12px; top:12px; padding:6px 9px }
+  .original span { left:12px }
+  .edited span { right:12px }
+  .divider span { width:38px; height:38px }
+}
+@media (max-width:760px) {
+  .research-example { width:100%; margin-top:13px }
+  .comparison { aspect-ratio:4/3 }
+  .research-example figcaption { margin-top:12px }
+}
 
 /* Project gallery */
 .section { border-top:1px solid var(--line); padding:64px 0 84px }
@@ -198,7 +211,6 @@ input::file-selector-button { border-radius:7px; border:1px solid #bdc9dd; paddi
   .hero .btn { font-size:14px; padding:0 15px; min-height:47px; gap:7px }
   .social { gap:13px; padding-left:4px }
   .actions { gap:10px }
-  .viewer { width:106% }
   .cards { gap:18px }
   .card-body { padding:20px }
   .about { gap:7% }
@@ -224,7 +236,6 @@ input::file-selector-button { border-radius:7px; border:1px solid #bdc9dd; paddi
   .about { gap:5% }
   .timeline { grid-template-columns:1fr; gap:4px }
   .timeline dd { margin:0 0 14px }
-  .drag-tip { display:none }
 }
 @media (max-width:760px) {
   :root { --padding:6vw; --header:65px }
@@ -244,12 +255,7 @@ input::file-selector-button { border-radius:7px; border:1px solid #bdc9dd; paddi
   .role { font-size:clamp(21px,5.6vw,28px); margin:16px 0 13px }
   .bio { font-size:16px; line-height:1.6; max-width:530px }
   .social { flex-basis:auto; padding:0 0 0 8px }
-  .viewer { width:min(100%,470px) }
-  .viewer figcaption { gap:9px; padding:6px 0 0; font-size:12px; margin-top:0 }
-  .modes button { min-height:34px }
   .availability { font-size:13px; margin-bottom:20px }
-  .stage:before { inset:0 }
-  .corner { width:12px; height:12px }
   .section,#projects { padding:38px 0 49px }
   h2 { font-size:clamp(24px,6.5vw,32px) }
   .section-heading { gap:8px; margin-bottom:24px; flex-wrap:wrap }
@@ -287,7 +293,6 @@ input::file-selector-button { border-radius:7px; border:1px solid #bdc9dd; paddi
 }
 @media (max-width:520px) {
   .social { flex-basis:100%; padding:3px 0 0 1px; gap:21px }
-  .viewer { width:100% }
   .hero { gap:12px; padding-top:38px }
   .address { gap:4px }
   .timeline { grid-template-columns:1fr; gap:4px }

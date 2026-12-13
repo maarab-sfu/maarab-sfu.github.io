@@ -41,3 +41,28 @@ if (copy && navigator.clipboard) {
     clear = setTimeout(() => message.textContent = '', 3000);
   });
 }
+
+// The range input handles mouse, touch and keyboard controls. Only the clip
+// boundary moves, so both versions of the photo stay registered at any size.
+const comparison = document.querySelector('.comparison');
+if (comparison) {
+  const slider = comparison.querySelector('input');
+  const original = comparison.querySelector('.original span');
+  const edited = comparison.querySelector('.edited span');
+  const help = document.querySelector('#compare-help');
+  function updateComparison() {
+    const split = slider.valueAsNumber;
+    comparison.style.setProperty('--split', split + '%');
+    const width = comparison.clientWidth;
+    original.hidden = width * split / 100 < 100;
+    edited.hidden = width * (100 - split) / 100 < 100;
+    slider.setAttribute('aria-valuetext', split + '% original, ' + (100 - split) + '% AI-edited');
+  }
+  slider.hidden = false;
+  help.textContent = 'Drag to compare';
+  slider.addEventListener('input', updateComparison);
+  window.addEventListener('resize', updateComparison);
+  window.addEventListener('pageshow', updateComparison);
+  updateComparison();
+  comparison.classList.add('interactive');
+}

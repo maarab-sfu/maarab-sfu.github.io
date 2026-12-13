@@ -2,7 +2,7 @@
 
 [Portfolio](https://maarab-sfu.github.io/) · [Project data](content/projects.json) · [Paper data](content/publications.json)
 
-This repository publishes the checked-in HTML from the root of `master` on GitHub Pages. The static pages work without a server-side application, package install or Jekyll. The 3D viewer and fingerprint example use local JavaScript.
+This repository publishes the checked-in HTML from the root of `master` on GitHub Pages. The static pages work without a server-side application, package install or Jekyll. The RDIAS comparison slider and fingerprint example use local JavaScript.
 
 ## Add a project
 
@@ -45,7 +45,7 @@ Visit [the local site](http://127.0.0.1:8000/) and check both wide and narrow la
 - **CV** — Replace `files/CV.pdf` without renaming it. The header, about section and old CV routes use this path.
 - **Papers** — Update [content/publications.json](content/publications.json). For a submission use only `slug`, `title`, `year`, `status` and `summary`. After publication remove `status` and add `venue`, `authors`, `doi` and optionally `code`. Keep unpublished PDFs outside this public repository.
 - **Introduction, experience, contact and availability** — Edit [templates/home.html](templates/home.html). The shared navigation is in [templates/layout.html](templates/layout.html). Update profile metadata in [build.py](build.py) if necessary.
-- **Layout and colors** — Edit [assets/style.css](assets/style.css) directly. The typography is local. The scan has a static fallback and draws only when the user interacts.
+- **Layout and colors** — Edit [assets/style.css](assets/style.css) directly. The typography is local. The homepage comparison uses the original and edited lake images from Figure 1 of RDIAS. Without JavaScript they appear side by side.
 - **Legacy links** — Update the redirects in [build.py](build.py) if URLs change. The old demo URL now provides a standalone dHash example. It does not contact an external model endpoint.
 - **Attribution** — See [credits](templates/credits.html), the [Inter license](assets/fonts/OFL.txt) and the original theme's [license](LICENSE).
 

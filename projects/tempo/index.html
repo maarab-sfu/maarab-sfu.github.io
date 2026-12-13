@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff" href="/assets/fonts/inter-700.woff" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css">
-  <script src="/assets/site.js" defer></script>
+  <link rel="stylesheet" href="/assets/style.css?v=2">
+  <script src="/assets/site.js?v=2" defer></script>
   
 </head>
 <body id="top">
@@ -30,14 +30,14 @@
         <a href="/#about">About</a>
         <a href="/#contact">Contact</a>
       </nav>
-      <a class="btn cv" href="/files/CV.pdf" download="Mohammad-Amin-Arab-CV.pdf">Download CV <svg class="icon download" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="icon menu" aria-hidden="true"><use href="/assets/icons.svg#menu"></use></svg> <svg class="icon x" aria-hidden="true"><use href="/assets/icons.svg#x"></use></svg></button>
+      <a class="btn cv" href="/files/CV.pdf" download="Mohammad-Amin-Arab-CV.pdf">Download CV <svg class="icon download" aria-hidden="true"><use href="/assets/icons.svg?v=2#download"></use></svg></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="icon menu" aria-hidden="true"><use href="/assets/icons.svg?v=2#menu"></use></svg> <svg class="icon x" aria-hidden="true"><use href="/assets/icons.svg?v=2#x"></use></svg></button>
     </div>
   </header>
   <main id="main">
     
     <article class="article container">
-      <a class="link" href="/#projects"><svg class="icon back" aria-hidden="true"><use href="/assets/icons.svg#back"></use></svg> All projects</a>
+      <a class="link" href="/#projects"><svg class="icon back" aria-hidden="true"><use href="/assets/icons.svg?v=2#back"></use></svg> All projects</a>
       <div class="project-heading">
         <div>
           <span class="eyebrow">In development</span>
@@ -48,12 +48,12 @@
         <img src="/images/tempo.webp" alt="" width="1024" height="507">
       </div>
       <div class="article-body">
-        <div class="actions"><a class="btn primary" href="https://github.com/maarab-sfu/TEMPO"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg#github"></use></svg> View code</a></div>
+        <div class="actions"><a class="btn primary" href="https://github.com/maarab-sfu/TEMPO"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg?v=2#github"></use></svg> View code</a></div>
         <h2>Who took the bag?</h2><p>A single frame might show someone standing near a bag. To establish who picked it up, the system needs to follow the bag before and after it disappears. I’m building TEMPO to answer questions like this with timestamps and supporting frames.</p>
 <h2>Indexing a video once</h2><p>I use SAM 3.1 to detect people, OSNet to compare their appearances, and Qwen2.5-VL to describe what is visible. The index stores person tracks, CLIP embeddings, scene notes and summaries. Caching each stage lets a run resume after an interruption.</p>
 <h2>Finding the moment that matters</h2><p>For an object question, TEMPO finds places where the object stayed still. It then samples more densely around arrivals and departures, checking who carried the object away. If the handoff was hidden, the report marks it as unobserved.</p>
 <h2>Testing on a desktop GPU</h2><p>In a 30-minute bus video, the pipeline grouped 694 tracks into 121 estimated identities and generated 181 scene notes on an RTX 5060 Ti. Those counts describe the size of the index. I’m still evaluating how reliably the system links identities across gaps.</p>
-        <a class="link" href="/#contact">Get in touch <svg class="icon right" aria-hidden="true"><use href="/assets/icons.svg#right"></use></svg></a>
+        <a class="link" href="/#contact">Get in touch <svg class="icon right" aria-hidden="true"><use href="/assets/icons.svg?v=2#right"></use></svg></a>
       </div>
     </article>
   </main>
@@ -61,7 +61,7 @@
     <div class="container foot">
       <small>© 2026 Mohammad Amin Arab</small>
       <a href="/credits/">Credits</a>
-      <a href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="/assets/icons.svg#up"></use></svg></a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="/assets/icons.svg?v=2#up"></use></svg></a>
     </div>
   </footer>
 </body>

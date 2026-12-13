@@ -36,7 +36,7 @@ def url(value):
     return esc(value)
 
 
-def page(path, title, description, body, *, head="", preview="social.jpg", index=True):
+def page(path, title, description, body, *, head="", preview="portfolio.jpg", index=True):
     canonical = BASE + "/" + path.removesuffix("index.html")
     if index:
         SITEMAP.append(canonical)
@@ -48,7 +48,7 @@ def page(path, title, description, body, *, head="", preview="social.jpg", index
     )
     def icon(match):
         key = match[1]
-        return f'<svg class="icon {key}" aria-hidden="true"><use href="/assets/icons.svg#{key}"></use></svg>'
+        return f'<svg class="icon {key}" aria-hidden="true"><use href="/assets/icons.svg?v=2#{key}"></use></svg>'
     save(path, re.sub(r"(?<![\w.])@([a-z][a-z-]*)\b", icon, html).replace("<!--head-->", head))
 
 
@@ -113,7 +113,7 @@ def project(p, papers):
         <a class="link" href="/#contact">Get in touch @right</a>
       </div>
     </article>"""
-    page(path + "index.html", f'{p["title"]} — {p["subtitle"]} | {NAME}', p["summary"], body, preview=image or "social.jpg")
+    page(path + "index.html", f'{p["title"]} — {p["subtitle"]} | {NAME}', p["summary"], body, preview=image or "portfolio.jpg")
     return f"""
     <article class="card">
       <a href="/{path}">
@@ -144,8 +144,7 @@ def build():
     }
     page("index.html", NAME + " | Machine Learning Engineer",
          "Vancouver-based machine learning engineer and SFU PhD working on computer vision, image authentication and video question answering.",
-         html, head='<script type="module" src="/assets/viewer.js"></script>\n  '
-         + '<script type="application/ld+json">' + json.dumps(person) + '</script>')
+         html, head='<script type="application/ld+json">' + json.dumps(person) + '</script>')
     page("Demo.html", "Image fingerprint demo | " + NAME,
          "Compare visual fingerprints before and after changes to a photo, entirely in the browser.",
          source("templates/demo.html"), head='<script type="module" src="/assets/demo.js"></script>', preview="flexmark.webp")

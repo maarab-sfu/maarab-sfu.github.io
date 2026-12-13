@@ -11,13 +11,12 @@
   <meta property="og:title" content="Mohammad Amin Arab | Machine Learning Engineer">
   <meta property="og:description" content="Vancouver-based machine learning engineer and SFU PhD working on computer vision, image authentication and video question answering.">
   <meta property="og:url" content="https://maarab-sfu.github.io/">
-  <meta property="og:image" content="https://maarab-sfu.github.io/images/social.jpg">
+  <meta property="og:image" content="https://maarab-sfu.github.io/images/portfolio.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff" href="/assets/fonts/inter-700.woff" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css">
-  <script src="/assets/site.js" defer></script>
-  <script type="module" src="/assets/viewer.js"></script>
+  <link rel="stylesheet" href="/assets/style.css?v=2">
+  <script src="/assets/site.js?v=2" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Mohammad Amin Arab", "jobTitle": "Machine Learning Engineer", "url": "https://maarab-sfu.github.io/", "image": "https://maarab-sfu.github.io/images/profile.png", "alumniOf": ["Simon Fraser University", "University of Tehran"], "sameAs": ["https://github.com/maarab-sfu", "https://www.linkedin.com/in/aminarab/", "https://orcid.org/0000-0002-9708-0670", "https://scholar.google.com/citations?user=xC5cf88AAAAJ"]}</script>
 </head>
 <body id="top">
@@ -31,41 +30,43 @@
         <a href="/#about">About</a>
         <a href="/#contact">Contact</a>
       </nav>
-      <a class="btn cv" href="/files/CV.pdf" download="Mohammad-Amin-Arab-CV.pdf">Download CV <svg class="icon download" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="icon menu" aria-hidden="true"><use href="/assets/icons.svg#menu"></use></svg> <svg class="icon x" aria-hidden="true"><use href="/assets/icons.svg#x"></use></svg></button>
+      <a class="btn cv" href="/files/CV.pdf" download="Mohammad-Amin-Arab-CV.pdf">Download CV <svg class="icon download" aria-hidden="true"><use href="/assets/icons.svg?v=2#download"></use></svg></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="icon menu" aria-hidden="true"><use href="/assets/icons.svg?v=2#menu"></use></svg> <svg class="icon x" aria-hidden="true"><use href="/assets/icons.svg?v=2#x"></use></svg></button>
     </div>
   </header>
   <main id="main">
     <section class="hero container" aria-labelledby="name">
   <div class="intro">
-    <div class="availability"><span>Open to work</span><span><svg class="icon pin" aria-hidden="true"><use href="/assets/icons.svg#pin"></use></svg> Vancouver, BC</span></div>
+    <div class="availability"><span>Open to work</span><span><svg class="icon pin" aria-hidden="true"><use href="/assets/icons.svg?v=2#pin"></use></svg> Vancouver, BC</span></div>
     <h1 id="name">Mohammad<br>Amin Arab<span>.</span></h1>
     <p class="role">Machine Learning Engineer</p>
     <p class="bio">I build computer vision systems that detect image manipulation and answer questions about long videos. I earned my PhD in Computing Science at Simon Fraser University.</p>
     <div class="actions">
-      <a class="btn primary" href="#projects">View projects <svg class="icon down" aria-hidden="true"><use href="/assets/icons.svg#down"></use></svg></a>
-      <a class="btn" href="#contact"><svg class="icon mail" aria-hidden="true"><use href="/assets/icons.svg#mail"></use></svg> Get in touch</a>
+      <a class="btn primary" href="#projects">View projects <svg class="icon down" aria-hidden="true"><use href="/assets/icons.svg?v=2#down"></use></svg></a>
+      <a class="btn" href="#contact"><svg class="icon mail" aria-hidden="true"><use href="/assets/icons.svg?v=2#mail"></use></svg> Get in touch</a>
       <div class="social">
-        <a href="https://github.com/maarab-sfu" aria-label="GitHub" title="GitHub"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg#github"></use></svg></a>
-        <a href="https://www.linkedin.com/in/aminarab/" aria-label="LinkedIn" title="LinkedIn"><svg class="icon linkedin" aria-hidden="true"><use href="/assets/icons.svg#linkedin"></use></svg></a>
-        <a href="https://scholar.google.com/citations?user=xC5cf88AAAAJ" aria-label="Google Scholar" title="Google Scholar"><svg class="icon scholar" aria-hidden="true"><use href="/assets/icons.svg#scholar"></use></svg></a>
+        <a href="https://github.com/maarab-sfu" aria-label="GitHub" title="GitHub"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg?v=2#github"></use></svg></a>
+        <a href="https://www.linkedin.com/in/aminarab/" aria-label="LinkedIn" title="LinkedIn"><svg class="icon linkedin" aria-hidden="true"><use href="/assets/icons.svg?v=2#linkedin"></use></svg></a>
+        <a href="https://scholar.google.com/citations?user=xC5cf88AAAAJ" aria-label="Google Scholar" title="Google Scholar"><svg class="icon scholar" aria-hidden="true"><use href="/assets/icons.svg?v=2#scholar"></use></svg></a>
       </div>
     </div>
   </div>
-  <figure class="viewer" aria-label="Interactive 3D scan">
-    <div class="stage">
-      <img src="/images/scan.webp" width="830" height="664" alt="A 3D scan of a head rendered as a blue point cloud">
-      <canvas width="1200" height="960" tabindex="0" role="slider" aria-label="Rotate the 3D head using the arrow keys or drag horizontally" aria-valuemin="-105" aria-valuemax="105" aria-valuenow="-64"></canvas>
-      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <figure class="research-example" aria-label="An image manipulation example from our RDIAS paper">
+    <div class="comparison">
+      <div class="lake original">
+        <img src="/images/lake-original.webp" alt="A misty lake with trees reflected in still water." width="666" height="666" fetchpriority="high">
+        <span aria-hidden="true">Original</span>
+      </div>
+      <div class="lake edited">
+        <img src="/images/lake-edited.webp" alt="The same lake with an orange rowboat and its reflection added using Adobe Firefly." width="666" height="666" fetchpriority="high">
+        <span aria-hidden="true">AI-edited</span>
+      </div>
+      <input type="range" min="0" max="100" value="34" aria-label="Compare the original lake photo with the AI edit" aria-describedby="compare-help" hidden>
+      <span class="divider" aria-hidden="true"><span><svg class="icon chevrons" aria-hidden="true"><use href="/assets/icons.svg?v=2#chevrons"></use></svg></span></span>
     </div>
     <figcaption>
-      <span class="drag-tip"><svg class="icon drag" aria-hidden="true"><use href="/assets/icons.svg#drag"></use></svg> Drag to rotate</span>
-      <div class="modes" role="group" aria-label="3D rendering">
-        <button data-mode="points" aria-pressed="true">Point cloud</button>
-        <button data-mode="mesh" aria-pressed="false">Mesh</button>
-        <button data-mode="depth" aria-pressed="false">Depth</button>
-      </div>
-      <button data-reset type="button" title="Reset rotation" aria-label="Reset rotation"><svg class="icon reset" aria-hidden="true"><use href="/assets/icons.svg#reset"></use></svg></button>
+      <span id="compare-help">AI image manipulation</span>
+      <a class="link" href="/projects/rdias/">RDIAS <span>· ACM TOMM 2025</span> <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></a>
     </figcaption>
   </figure>
 </section>
@@ -73,7 +74,7 @@
 <section class="container section" id="projects">
   <div class="section-heading">
     <h2>Selected projects</h2>
-    <a class="link" href="https://github.com/maarab-sfu?tab=repositories">View GitHub <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></a>
+    <a class="link" href="https://github.com/maarab-sfu?tab=repositories">View GitHub <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></a>
   </div>
   <div class="cards">
     
@@ -81,7 +82,7 @@
       <a href="/projects/tempo/">
         <div class="cover tempo"><img src="/images/tempo.webp" alt="" width="1024" height="507"></div>
         <div class="card-body">
-          <h3>TEMPO <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></h3>
+          <h3>TEMPO <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></h3>
           <p>Ask a question about a long video and jump to the frames that support the answer.</p>
           <ul class="tags"><li>Video RAG</li><li>SAM 3.1</li><li>Qwen2.5-VL</li></ul>
         </div>
@@ -91,7 +92,7 @@
       <a href="/projects/flexmark/">
         <div class="cover flexmark"><img src="/images/flexmark.webp" alt="" width="1024" height="507"></div>
         <div class="card-body">
-          <h3>FlexMark <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></h3>
+          <h3>FlexMark <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></h3>
           <p>One trained model embeds messages from 4 to 1,024 bits, with a trade-off between capacity and robustness.</p>
           <ul class="tags"><li>Deep learning</li><li>Watermarking</li></ul>
         </div>
@@ -101,7 +102,7 @@
       <a href="/projects/rdias/">
         <div class="cover rdias"><img src="/images/rdias.webp" alt="" width="1024" height="507"></div>
         <div class="card-body">
-          <h3>RDIAS <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></h3>
+          <h3>RDIAS <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></h3>
           <p>I co-developed an image authentication system that reached 99% accuracy in our facial deepfake tests.</p>
           <ul class="tags"><li>Perceptual hashing</li><li>Deepfakes</li></ul>
         </div>
@@ -113,7 +114,7 @@
 <section class="container section" id="publications">
   <div class="section-heading">
     <h2>Publications</h2>
-    <a class="link" href="https://scholar.google.com/citations?user=xC5cf88AAAAJ">Google Scholar <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></a>
+    <a class="link" href="https://scholar.google.com/citations?user=xC5cf88AAAAJ">Google Scholar <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></a>
   </div>
   
     <article class="paper-row submitted" id="dualmark">
@@ -124,22 +125,22 @@
     <article class="paper-row published" id="rdias">
       <div class="pub-meta"><span>ACM TOMM</span> 2025</div>
       <div class="paper-copy"><h3>RDIAS: Robust and Decentralized Image Authentication System</h3><p class="authors">Ali Ghorbanpour, <strong>Mohammad Amin Arab</strong>, Mohamed Hefeeda</p><details><summary>Summary</summary><p>We embedded a fingerprint into the image itself so verification can survive metadata loss. The system detected facial deepfake edits with 99% accuracy in our evaluation.</p></details></div>
-      <div class="paper-links"><a class="link" href="https://doi.org/10.1145/3760260">Paper <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></a><a class="link" href="https://github.com/Aliiiqbp/RDIAS"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg#github"></use></svg> Code</a></div>
+      <div class="paper-links"><a class="link" href="https://doi.org/10.1145/3760260">Paper <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></a><a class="link" href="https://github.com/Aliiiqbp/RDIAS"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg?v=2#github"></use></svg> Code</a></div>
     </article>
     <article class="paper-row published" id="flexmark">
       <div class="pub-meta"><span>ACM MMSys</span> 2024</div>
       <div class="paper-copy"><h3>FlexMark: Adaptive Watermarking Method for Images</h3><p class="authors"><strong>Mohammad Amin Arab</strong>, Ali Ghorbanpour, Mohamed Hefeeda</p><details><summary>Summary</summary><p>I built a watermarking model that lets users choose how much data to embed at inference time. We evaluated its robustness to compression, noise and distortions unseen during training.</p></details></div>
-      <div class="paper-links"><a class="link" href="https://doi.org/10.1145/3625468.3647611">Paper <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></a><a class="link" href="https://github.com/maarab-sfu/FlexMark"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg#github"></use></svg> Code</a></div>
+      <div class="paper-links"><a class="link" href="https://doi.org/10.1145/3625468.3647611">Paper <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></a><a class="link" href="https://github.com/maarab-sfu/FlexMark"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg?v=2#github"></use></svg> Code</a></div>
     </article>
     <article class="paper-row published" id="biometrics">
       <div class="pub-meta"><span>ACM Multimedia</span> 2020</div>
       <div class="paper-copy"><h3>Revealing True Identity: Detecting Makeup Attacks in Face-based Biometric Systems</h3><p class="authors"><strong>Mohammad Amin Arab</strong>, Puria Azadi Moghadam, Mohamed Hussein, Wael Abd-Almageed, Mohamed Hefeeda</p><details><summary>Summary</summary><p>I combined visible and short-wave infrared images with a modified CycleGAN to detect attempts to disguise identity with makeup. At a 0.1% false positive rate, the true positive rate rose from 71.7% with RGB alone to 96.9% with both inputs.</p></details></div>
-      <div class="paper-links"><a class="link" href="https://doi.org/10.1145/3394171.3413606">Paper <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></a><a class="link" href="https://github.com/maarab-sfu/revealing-true-identity"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg#github"></use></svg> Code</a></div>
+      <div class="paper-links"><a class="link" href="https://doi.org/10.1145/3394171.3413606">Paper <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></a><a class="link" href="https://github.com/maarab-sfu/revealing-true-identity"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg?v=2#github"></use></svg> Code</a></div>
     </article>
     <article class="paper-row published" id="hyperspectral">
       <div class="pub-meta"><span>ACM Multimedia</span> 2019</div>
       <div class="paper-copy"><h3>Band and Quality Selection for Efficient Transmission of Hyperspectral Images</h3><p class="authors"><strong>Mohammad Amin Arab</strong>, Kiana Calagari, Mohamed Hefeeda</p><details><summary>Summary</summary><p>I built an optimizer that chooses which spectral bands to send and at what quality. On one dataset, the method reached 98% accuracy on coarse classification using less than 3% of the data.</p></details></div>
-      <div class="paper-links"><a class="link" href="https://doi.org/10.1145/3343031.3351047">Paper <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></a><a class="link" href="https://github.com/maarab-sfu/BQSETHI"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg#github"></use></svg> Code</a></div>
+      <div class="paper-links"><a class="link" href="https://doi.org/10.1145/3343031.3351047">Paper <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></a><a class="link" href="https://github.com/maarab-sfu/BQSETHI"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg?v=2#github"></use></svg> Code</a></div>
     </article>
 </section>
 
@@ -150,7 +151,7 @@
       <h2>About me</h2>
       <p>I’m a Vancouver-based machine learning engineer with over seven years of experience building and evaluating computer vision systems. At SFU’s Network and Multimedia Systems Lab, I studied how images change as people edit and share them.</p>
       <p>My work has taken me from building a camera rig for biometric research to training neural networks and running studies with human participants. Today I’m building <a href="/projects/tempo/">TEMPO</a> to make long videos searchable.</p>
-      <a class="link" href="/files/CV.pdf">View full CV <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></a>
+      <a class="link" href="/files/CV.pdf">View full CV <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></a>
     </div>
     <div class="experience">
       <h3>Experience &amp; education</h3>
@@ -173,15 +174,15 @@
       <p>I’m open to machine learning engineering and applied research roles in computer vision, multimodal AI and media integrity.</p>
       <div class="address">
         <a href="mailto:maarab.cs.sfu@gmail.com">maarab.cs.sfu@gmail.com</a>
-        <button class="copy-btn" hidden aria-label="Copy email address" title="Copy email address"><svg class="icon copy" aria-hidden="true"><use href="/assets/icons.svg#copy"></use></svg></button>
+        <button class="copy-btn" hidden aria-label="Copy email address" title="Copy email address"><svg class="icon copy" aria-hidden="true"><use href="/assets/icons.svg?v=2#copy"></use></svg></button>
         <span class="copy-status" role="status"></span>
       </div>
     </div>
     <div class="profiles">
-      <a href="https://www.linkedin.com/in/aminarab/">LinkedIn <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></a>
-      <a href="https://github.com/maarab-sfu">GitHub <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></a>
-      <a href="https://scholar.google.com/citations?user=xC5cf88AAAAJ">Google Scholar <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></a>
-      <a href="https://orcid.org/0000-0002-9708-0670">ORCID <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg#up-right"></use></svg></a>
+      <a href="https://www.linkedin.com/in/aminarab/">LinkedIn <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></a>
+      <a href="https://github.com/maarab-sfu">GitHub <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></a>
+      <a href="https://scholar.google.com/citations?user=xC5cf88AAAAJ">Google Scholar <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></a>
+      <a href="https://orcid.org/0000-0002-9708-0670">ORCID <svg class="icon up-right" aria-hidden="true"><use href="/assets/icons.svg?v=2#up-right"></use></svg></a>
     </div>
   </div>
 </section>
@@ -191,7 +192,7 @@
     <div class="container foot">
       <small>© 2026 Mohammad Amin Arab</small>
       <a href="/credits/">Credits</a>
-      <a href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="/assets/icons.svg#up"></use></svg></a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="/assets/icons.svg?v=2#up"></use></svg></a>
     </div>
   </footer>
 </body>

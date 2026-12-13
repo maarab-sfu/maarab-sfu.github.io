@@ -14,20 +14,22 @@
       </div>
     </div>
   </div>
-  <figure class="viewer" aria-label="Interactive 3D scan">
-    <div class="stage">
-      <img src="/images/scan.webp" width="830" height="664" alt="A 3D scan of a head rendered as a blue point cloud">
-      <canvas width="1200" height="960" tabindex="0" role="slider" aria-label="Rotate the 3D head using the arrow keys or drag horizontally" aria-valuemin="-105" aria-valuemax="105" aria-valuenow="-64"></canvas>
-      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <figure class="research-example" aria-label="An image manipulation example from our RDIAS paper">
+    <div class="comparison">
+      <div class="lake original">
+        <img src="/images/lake-original.webp" alt="A misty lake with trees reflected in still water." width="666" height="666" fetchpriority="high">
+        <span aria-hidden="true">Original</span>
+      </div>
+      <div class="lake edited">
+        <img src="/images/lake-edited.webp" alt="The same lake with an orange rowboat and its reflection added using Adobe Firefly." width="666" height="666" fetchpriority="high">
+        <span aria-hidden="true">AI-edited</span>
+      </div>
+      <input type="range" min="0" max="100" value="34" aria-label="Compare the original lake photo with the AI edit" aria-describedby="compare-help" hidden>
+      <span class="divider" aria-hidden="true"><span>@chevrons</span></span>
     </div>
     <figcaption>
-      <span class="drag-tip">@drag Drag to rotate</span>
-      <div class="modes" role="group" aria-label="3D rendering">
-        <button data-mode="points" aria-pressed="true">Point cloud</button>
-        <button data-mode="mesh" aria-pressed="false">Mesh</button>
-        <button data-mode="depth" aria-pressed="false">Depth</button>
-      </div>
-      <button data-reset type="button" title="Reset rotation" aria-label="Reset rotation">@reset</button>
+      <span id="compare-help">AI image manipulation</span>
+      <a class="link" href="/projects/rdias/">RDIAS <span>· ACM TOMM 2025</span> @up-right</a>
     </figcaption>
   </figure>
 </section>
