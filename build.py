@@ -160,6 +160,9 @@ def build():
     page("Demo.html", "Image fingerprint demo | " + NAME,
          "Compare visual fingerprints before and after changes to a photo, entirely in the browser.",
          source("templates/demo.html"), head='<script type="module" src="/assets/demo.js"></script>', preview="flexmark.webp")
+    page("projects/tempo/demo/index.html", "TEMPO demo: ask about a 30-minute video | " + NAME,
+         "Pick a question about a 30-minute video and watch the moment that answers it.",
+         source("templates/tempo-demo.html"), head='<script type="module" src="/assets/tempo-demo.js?v=1"></script>', preview="tempo-demo.webp")
     page("credits/index.html", "Credits | " + NAME, "Portfolio visual credits.", source("templates/credits.html"), index=False)
     page("404.html", "Page not found | " + NAME, "This page could not be found.",
          '<div class="article container"><span class="eyebrow">404</span><h1>Page not found</h1><p>The link may be out of date.</p><a class="link" href="/">@back Return home</a></div>', index=False)

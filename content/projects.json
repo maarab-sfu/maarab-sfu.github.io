@@ -8,6 +8,7 @@
     "tags": ["Video QA", "Person tracking", "SAM 3.1", "Qwen2.5-VL"],
     "status": "In development · Evaluated December 2026",
     "code": "https://github.com/maarab-sfu/TEMPO",
+    "demo": "/projects/tempo/demo/",
     "report": "https://github.com/maarab-sfu/TEMPO/blob/main/docs/report.pdf",
     "sections": [
       ["Who left, and did they come back?", "A vision-language model that sees a few dozen frames of a long video can miss the moment somebody leaves. It also has no record that two distant figures are the same person. I’m building TEMPO to remember who is who, so it can answer questions with timestamps and supporting frames."],

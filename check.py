@@ -70,7 +70,7 @@ for src, link in refs:
     assert (ROOT / path).is_file(), (src, link)
     if target.fragment:
         assert target.fragment in anchors[path], (src, link)
-for path in ["images/lake-original.webp", "images/lake-edited.webp", "files/CV.pdf", "images/flexmark.webp", ".nojekyll"]:
+for path in ["images/lake-original.webp", "images/lake-edited.webp", "files/CV.pdf", "images/flexmark.webp", "media/tempo-answers.json", ".nojekyll"]:
     assert (ROOT / path).is_file(), path
 
 home = read("index.html")

@@ -47,6 +47,7 @@ Visit [the local site](http://127.0.0.1:8000/) and check both wide and narrow la
 - **Introduction, experience, contact and availability** — Edit [templates/home.html](templates/home.html). The shared navigation is in [templates/layout.html](templates/layout.html). Update profile metadata in [build.py](build.py) if necessary.
 - **Layout and colors** — Edit [assets/style.css](assets/style.css) directly. The typography is local. The homepage comparison uses the original and edited lake images from Figure 1 of RDIAS. Without JavaScript they appear side by side.
 - **Legacy links** — Update the redirects in [build.py](build.py) if URLs change. The old demo URL now provides a standalone dHash example. It does not contact an external model endpoint.
+- **TEMPO demo** — Edit [templates/tempo-demo.html](templates/tempo-demo.html). `scripts/make_demo.py` in the TEMPO repository creates `media/tempo-answers.json` and `media/tempo-bus.mp4`.
 - **Attribution** — See [credits](templates/credits.html), the [Inter license](assets/fonts/OFL.txt) and the original theme's [license](LICENSE).
 
 Rebuild after editing templates, metadata or content. The checks cover internal routes, fragments, icons, assets, sitemap entries and submitted-paper links. They do not test the availability of third-party services.

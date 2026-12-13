@@ -1,0 +1,26 @@
+<article class="article container tempo-demo">
+  <a class="link" href="/projects/tempo/">@back TEMPO</a>
+  <h1>TEMPO demo</h1>
+  <p class="lead">Pick a question about a 30-minute video. The player jumps to the moment and marks the person or bag TEMPO followed.</p>
+  <p>This is a recording. I chose the questions, ran TEMPO on my own GPU and saved its answers, so nothing is computed here. For measured accuracy, see the <a class="text-link" href="https://github.com/maarab-sfu/TEMPO/blob/main/docs/report.pdf">report</a>.</p>
+  <noscript>Enable JavaScript to use the demo.</noscript>
+  <div class="player" hidden>
+    <div class="screen">
+      <video src="/media/tempo-bus.mp4" poster="/images/tempo-demo.webp" width="768" height="432" controls muted playsinline preload="none" aria-label="A bus station waiting room filmed by a fixed camera for 30 minutes"></video>
+      <div class="boxes" aria-hidden="true"></div>
+    </div>
+    <div class="answer" aria-live="polite">
+      <h2></h2>
+      <p class="said"></p>
+      <p class="note" hidden></p>
+      <details><summary>Timeline</summary><ol></ol></details>
+      <p class="cost"></p>
+    </div>
+    <div class="questions"></div>
+  </div>
+  <p role="alert"></p>
+  <div class="article-body">
+    <h2>About the video</h2>
+    <p>The video is from the <a class="text-link" href="https://mevadata.org">“Multiview Extended Video with Activities” (MEVA) dataset</a> by Kitware Inc. and the Intelligence Advanced Research Projects Activity (IARPA), licensed under a <a class="text-link" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>. I joined the clips from one camera and reduced their size and frame rate. I also used this video while developing TEMPO, so expect more mistakes on other footage.</p>
+  </div>
+</article>
