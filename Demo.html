@@ -1,169 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>ImageShield Demo</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Image fingerprint demo | Mohammad Amin Arab</title>
+  <meta name="description" content="Compare visual fingerprints before and after changes to a photo, entirely in the browser.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://maarab-sfu.github.io/Demo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Image fingerprint demo | Mohammad Amin Arab">
+  <meta property="og:description" content="Compare visual fingerprints before and after changes to a photo, entirely in the browser.">
+  <meta property="og:url" content="https://maarab-sfu.github.io/Demo.html">
+  <meta property="og:image" content="https://maarab-sfu.github.io/images/flexmark.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff" href="/assets/fonts/inter-700.woff" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/site.js" defer></script>
+  <script type="module" src="/assets/demo.js"></script>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="/" aria-label="Mohammad Amin Arab, home"><img src="/assets/mark.svg" width="57" height="34" alt=""></a>
+      <nav id="nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#publications">Publications</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <a class="btn cv" href="/files/CV.pdf" download="Mohammad-Amin-Arab-CV.pdf">Download CV <svg class="icon download" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="icon menu" aria-hidden="true"><use href="/assets/icons.svg#menu"></use></svg> <svg class="icon x" aria-hidden="true"><use href="/assets/icons.svg#x"></use></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <article class="article container demo">
+  <a class="link" href="/projects/rdias/"><svg class="icon back" aria-hidden="true"><use href="/assets/icons.svg#back"></use></svg> RDIAS</a>
+  <h1>Image fingerprints</h1>
+  <p class="lead">How much does a photo’s fingerprint change when you edit it?</p>
+  <p>Choose an edit to compare two 64-bit fingerprints. This example uses a simple difference hash (dHash) to illustrate perceptual hashing. It cannot verify the authenticity of a photo.</p>
+  <noscript>Enable JavaScript to compare the example images.</noscript>
+  <div class="lab" hidden>
+    <div class="compare">
+      <figure><canvas width="800" height="396" aria-label="Original photograph"></canvas><figcaption>Original <code></code></figcaption></figure>
+      <figure><canvas width="800" height="396" aria-label="Modified photograph"></canvas><figcaption>Edited <code></code></figcaption></figure>
+    </div>
+    <fieldset>
+      <legend>Apply an edit</legend>
+      <div class="options">
+        <label><input name="edit" value="same" type="radio">None</label>
+        <label><input name="edit" value="resize" type="radio">Downscale</label>
+        <label><input name="edit" value="crop" type="radio" checked>Crop</label>
+        <label><input name="edit" value="flip" type="radio">Mirror</label>
+      </div>
+    </fieldset>
+    <output aria-live="polite"></output>
+    <p>Each square represents one bit. Blue marks a change.</p>
+    <div class="bits" aria-hidden="true"></div>
+    <p>Try your own image. Your file stays in this browser.</p>
+    <input type="file" aria-label="Choose a local photo" accept="image/png,image/jpeg,image/webp">
+    <button class="link" id="sample">Use example photo <svg class="icon reset" aria-hidden="true"><use href="/assets/icons.svg#reset"></use></svg></button>
+  </div>
+  <p role="alert"></p>
+  <div class="article-body">
+    <h2>How it works</h2>
+    <p>Each image is reduced to a grid nine pixels wide and eight pixels tall. Comparing the brightness of each pixel to its right-hand neighbor gives 64 yes-or-no answers. The number of answers that change is the Hamming distance.</p>
+    <p>Even two different images can share the same fingerprint. In <a href="/projects/rdias/">RDIAS</a>, we combine perceptual hashing with watermarking and error correction to verify protected images.</p>
+  </div>
+</article>
 
-<h2>1. Protect Image (Embedding)</h2>
-
-<input type="file" id="embedInput" accept="image/*">
-<br><br>
-<button id="embedBtn" onclick="runEmbed()">Protect Image</button>
-
-<br><br>
-<h4>Input Image</h4>
-<img id="embedPreview" width="256">
-
-<br><br>
-<h4>Protected Image</h4>
-<img id="protectedImage" width="256">
-
-<br><br>
-<a id="downloadProtected" download style="display:none;">
-  Download Protected Image
-</a>
-
-<hr>
-
-<h2>2. Detect & Restore (Extraction)</h2>
-
-<input type="file" id="extractInput" accept="image/*">
-<br><br>
-<button id="extractBtn" onclick="runExtract()">Run Extraction</button>
-
-<br><br>
-<h4>Input (Protected / Tampered)</h4>
-<img id="extractPreview" width="256">
-
-<br><br>
-<h4>Restored Image</h4>
-<img id="restoredImage" width="256">
-
-<h4>Localization Mask</h4>
-<img id="maskImage" width="256">
-
-<script>
-const API_BASE = "http://13.220.125.117:8000";
-
-/* ---------- Utilities ---------- */
-
-function previewImage(input, imgElement) {
-  const file = input.files[0];
-  if (!file) return;
-  imgElement.src = URL.createObjectURL(file);
-}
-
-function clearExtractionOutputs() {
-  document.getElementById("restoredImage").src = "";
-  document.getElementById("maskImage").src = "";
-}
-
-/* ---------- Input previews ---------- */
-
-document.getElementById("embedInput").addEventListener("change", () => {
-  previewImage(
-    document.getElementById("embedInput"),
-    document.getElementById("embedPreview")
-  );
-  document.getElementById("protectedImage").src = "";
-  document.getElementById("downloadProtected").style.display = "none";
-});
-
-document.getElementById("extractInput").addEventListener("change", () => {
-  previewImage(
-    document.getElementById("extractInput"),
-    document.getElementById("extractPreview")
-  );
-  clearExtractionOutputs();
-});
-
-/* ---------- Embed ---------- */
-
-async function runEmbed() {
-  const btn = document.getElementById("embedBtn");
-  const fileInput = document.getElementById("embedInput");
-
-  if (!fileInput.files.length) {
-    alert("Please select an image.");
-    return;
-  }
-
-  btn.disabled = true;
-
-  const formData = new FormData();
-  formData.append("file", fileInput.files[0]);
-
-  try {
-    const res = await fetch(`${API_BASE}/embed`, {
-      method: "POST",
-      body: formData
-    });
-
-    const data = await res.json();
-
-    if (!res.ok || !data.success) {
-      throw new Error(data.detail || "Embedding failed");
-    }
-
-    const imgUrl = API_BASE + data.protected_image;
-
-    document.getElementById("protectedImage").src = imgUrl;
-
-    const dl = document.getElementById("downloadProtected");
-    dl.href = imgUrl;
-    dl.style.display = "inline";
-
-  } catch (err) {
-    alert(err.message);
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-/* ---------- Extract ---------- */
-
-async function runExtract() {
-  const btn = document.getElementById("extractBtn");
-  const fileInput = document.getElementById("extractInput");
-
-  if (!fileInput.files.length) {
-    alert("Please select an image.");
-    return;
-  }
-
-  btn.disabled = true;
-  clearExtractionOutputs();
-
-  const formData = new FormData();
-  formData.append("file", fileInput.files[0]);
-
-  try {
-    const res = await fetch(`${API_BASE}/extract`, {
-      method: "POST",
-      body: formData
-    });
-
-    const data = await res.json();
-
-    if (!res.ok || !data.success) {
-      throw new Error(data.detail || "Extraction failed");
-    }
-
-    document.getElementById("restoredImage").src =
-      API_BASE + data.restored_image;
-
-    document.getElementById("maskImage").src =
-      API_BASE + data.localization_mask;
-
-  } catch (err) {
-    alert(err.message);
-  } finally {
-    btn.disabled = false;
-  }
-}
-</script>
-
+  </main>
+  <footer>
+    <div class="container foot">
+      <small>© 2026 Mohammad Amin Arab</small>
+      <a href="/credits/">Credits</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="/assets/icons.svg#up"></use></svg></a>
+    </div>
+  </footer>
 </body>
 </html>

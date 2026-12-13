@@ -1,0 +1,49 @@
+[
+  {
+    "slug": "dualmark",
+    "title": "DualMark: A System for Image Tampering Detection, Localization, and Recovery",
+    "year": 2026,
+    "status": "Submitted",
+    "summary": "DualMark embeds separate signals for authentication and recovery. It uses them to detect edits, locate altered regions and reconstruct an approximation of the original image."
+  },
+  {
+    "slug": "rdias",
+    "title": "RDIAS: Robust and Decentralized Image Authentication System",
+    "year": 2025,
+    "venue": "ACM TOMM",
+    "authors": "Ali Ghorbanpour, Mohammad Amin Arab, Mohamed Hefeeda",
+    "doi": "10.1145/3760260",
+    "code": "https://github.com/Aliiiqbp/RDIAS",
+    "summary": "We embedded a fingerprint into the image itself so verification can survive metadata loss. The system detected facial deepfake edits with 99% accuracy in our evaluation."
+  },
+  {
+    "slug": "flexmark",
+    "title": "FlexMark: Adaptive Watermarking Method for Images",
+    "year": 2024,
+    "venue": "ACM MMSys",
+    "authors": "Mohammad Amin Arab, Ali Ghorbanpour, Mohamed Hefeeda",
+    "doi": "10.1145/3625468.3647611",
+    "code": "https://github.com/maarab-sfu/FlexMark",
+    "summary": "I built a watermarking model that lets users choose how much data to embed at inference time. We evaluated its robustness to compression, noise and distortions unseen during training."
+  },
+  {
+    "slug": "biometrics",
+    "title": "Revealing True Identity: Detecting Makeup Attacks in Face-based Biometric Systems",
+    "year": 2020,
+    "venue": "ACM Multimedia",
+    "authors": "Mohammad Amin Arab, Puria Azadi Moghadam, Mohamed Hussein, Wael Abd-Almageed, Mohamed Hefeeda",
+    "doi": "10.1145/3394171.3413606",
+    "code": "https://github.com/maarab-sfu/revealing-true-identity",
+    "summary": "I combined visible and short-wave infrared images with a modified CycleGAN to detect attempts to disguise identity with makeup. At a 0.1% false positive rate, the true positive rate rose from 71.7% with RGB alone to 96.9% with both inputs."
+  },
+  {
+    "slug": "hyperspectral",
+    "title": "Band and Quality Selection for Efficient Transmission of Hyperspectral Images",
+    "year": 2019,
+    "venue": "ACM Multimedia",
+    "authors": "Mohammad Amin Arab, Kiana Calagari, Mohamed Hefeeda",
+    "doi": "10.1145/3343031.3351047",
+    "code": "https://github.com/maarab-sfu/BQSETHI",
+    "summary": "I built an optimizer that chooses which spectral bands to send and at what quality. On one dataset, the method reached 98% accuracy on coarse classification using less than 3% of the data."
+  }
+]
