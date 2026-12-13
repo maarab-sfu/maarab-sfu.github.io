@@ -3,7 +3,7 @@
     "slug": "dualmark",
     "title": "DualMark: A System for Image Tampering Detection, Localization, and Recovery",
     "year": 2026,
-    "status": "Submitted",
+    "status": "Under review",
     "summary": "DualMark embeds separate signals for authentication and recovery. It uses them to detect edits, locate altered regions and reconstruct an approximation of the original image."
   },
   {

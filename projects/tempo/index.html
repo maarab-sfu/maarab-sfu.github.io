@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>TEMPO — Video question answering | Mohammad Amin Arab</title>
-  <meta name="description" content="Ask a question about a long video and jump to the frames that support the answer.">
+  <title>TEMPO — Long-video question answering | Mohammad Amin Arab</title>
+  <meta name="description" content="Follow people through a long video and answer questions with timestamps and supporting frames. Evaluated on 56 public test videos.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://maarab-sfu.github.io/projects/tempo/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TEMPO — Video question answering | Mohammad Amin Arab">
-  <meta property="og:description" content="Ask a question about a long video and jump to the frames that support the answer.">
+  <meta property="og:title" content="TEMPO — Long-video question answering | Mohammad Amin Arab">
+  <meta property="og:description" content="Follow people through a long video and answer questions with timestamps and supporting frames. Evaluated on 56 public test videos.">
   <meta property="og:url" content="https://maarab-sfu.github.io/projects/tempo/">
   <meta property="og:image" content="https://maarab-sfu.github.io/images/tempo.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff" href="/assets/fonts/inter-700.woff" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css?v=2">
+  <link rel="stylesheet" href="/assets/style.css?v=3">
   <script src="/assets/site.js?v=2" defer></script>
   
 </head>
@@ -40,19 +40,21 @@
       <a class="link" href="/#projects"><svg class="icon back" aria-hidden="true"><use href="/assets/icons.svg?v=2#back"></use></svg> All projects</a>
       <div class="project-heading">
         <div>
-          <span class="eyebrow">In development</span>
+          <span class="eyebrow">In development · Evaluated December 2026</span>
           <h1>TEMPO</h1>
-          <p class="lead">Video question answering</p>
-          <ul class="tags"><li>Video RAG</li><li>SAM 3.1</li><li>Qwen2.5-VL</li></ul>
+          <p class="lead">Long-video question answering</p>
+          <ul class="tags"><li>Video QA</li><li>Person tracking</li><li>SAM 3.1</li><li>Qwen2.5-VL</li></ul>
         </div>
         <img src="/images/tempo.webp" alt="" width="1024" height="507">
       </div>
       <div class="article-body">
-        <div class="actions"><a class="btn primary" href="https://github.com/maarab-sfu/TEMPO"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg?v=2#github"></use></svg> View code</a></div>
-        <h2>Who took the bag?</h2><p>A single frame might show someone standing near a bag. To establish who picked it up, the system needs to follow the bag before and after it disappears. I’m building TEMPO to answer questions like this with timestamps and supporting frames.</p>
-<h2>Indexing a video once</h2><p>I use SAM 3.1 to detect people, OSNet to compare their appearances, and Qwen2.5-VL to describe what is visible. The index stores person tracks, CLIP embeddings, scene notes and summaries. Caching each stage lets a run resume after an interruption.</p>
-<h2>Finding the moment that matters</h2><p>For an object question, TEMPO finds places where the object stayed still. It then samples more densely around arrivals and departures, checking who carried the object away. If the handoff was hidden, the report marks it as unobserved.</p>
-<h2>Testing on a desktop GPU</h2><p>In a 30-minute bus video, the pipeline grouped 694 tracks into 121 estimated identities and generated 181 scene notes on an RTX 5060 Ti. Those counts describe the size of the index. I’m still evaluating how reliably the system links identities across gaps.</p>
+        <div class="actions"><a class="btn primary" href="https://github.com/maarab-sfu/TEMPO"><svg class="icon github" aria-hidden="true"><use href="/assets/icons.svg?v=2#github"></use></svg> View code</a> <a class="btn" href="https://github.com/maarab-sfu/TEMPO/blob/main/docs/report.pdf"><svg class="icon paper" aria-hidden="true"><use href="/assets/icons.svg?v=2#paper"></use></svg> Read report</a></div>
+        <h2>Who left, and did they come back?</h2><p>A vision-language model that sees a few dozen frames of a long video can miss the moment somebody leaves. It also has no record that two distant figures are the same person. I’m building TEMPO to remember who is who, so it can answer questions with timestamps and supporting frames.</p>
+<h2>Indexing a video once</h2><p>I use SAM 3.1 to detect people every second, OSNet to compare their appearance and Qwen2.5-VL to describe what is visible. TEMPO then joins a person’s separate appearances into one identity. Everything runs locally on one desktop GPU (RTX 5060 Ti).</p>
+<h2>Following an object</h2><p>For a question such as “Who took the bag?”, TEMPO finds the places where the object stayed still. It then samples more densely around arrivals and departures to see who carried it away. If the handoff was hidden, the answer says so.</p>
+<h2>Evaluating identity</h2><p>I tested TEMPO on the public CHIRLA test set: 56 videos from 8 recordings. It reached an IDF1 of 68.7. The best published result is 42.5, and BoT-SORT with a larger detector reached 48.7 in my tests. The comparison has limits: TEMPO sees the whole video before it decides, the trackers work frame by frame, and the detectors differ.</p>
+<h2>Evaluating answers</h2><p>I computed the answers to 269 multiple-choice questions from the dataset’s labels. They ask when people leave, when they return, how often they appear and whether two sightings show the same person. Reading TEMPO’s memory, a 3B model answered 46.1% correctly, compared with 36.8% when it saw 32 frames.</p><table class="results"><caption>Correct answers to 269 questions about people in the CHIRLA test videos</caption><thead><tr><th scope="col">Method</th><th scope="col">Accuracy</th></tr></thead><tbody><tr><td>TEMPO memory, read by a program</td><td>51.7%</td></tr><tr><td>TEMPO memory, read by a 3B model</td><td>46.1%</td></tr><tr><td>3B model, 32 retrieved frames</td><td>37.9%</td></tr><tr><td>3B model, 32 evenly spaced frames</td><td>36.8%</td></tr><tr><td>3B model, question only</td><td>34.6%</td></tr><tr><td>7B model, 32 evenly spaced frames</td><td>33.8%</td></tr><tr><td>Chance</td><td>31.4%</td></tr></tbody></table>
+<h2>What still fails</h2><p>About a third of returning people are not tracked after they return. On 64 questions about short actions, such as putting down an object, the memory gave no gain. One component, a check of visual details such as hats and hair, lowered the identity score. The report covers these results and the test rules.</p>
         <a class="link" href="/#contact">Get in touch <svg class="icon right" aria-hidden="true"><use href="/assets/icons.svg?v=2#right"></use></svg></a>
       </div>
     </article>

@@ -26,7 +26,7 @@ This repository publishes the checked-in HTML from the root of `master` on GitHu
 }
 ```
 
-Optional keys include `image` (a filename), `code` (an HTTPS repository URL), `demo` (a local path or HTTPS URL) and `paper` (a publication slug). Linking a paper supplies the paper and code links automatically. All text values are plain text. To remove a project, also remove its generated directory or redirect the old URL.
+Optional keys include `image` (a filename), `code` (an HTTPS repository URL), `report` (an HTTPS URL), `table` (a small results table placed `after` a named section), `demo` (a local path or HTTPS URL) and `paper` (a publication slug). Linking a paper supplies the paper and code links automatically. All text values are plain text. To remove a project, also remove its generated directory or redirect the old URL.
 
 ## Preview and publish
 

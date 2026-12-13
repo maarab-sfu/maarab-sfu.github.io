@@ -75,6 +75,12 @@ def publication(p):
     </article>"""
 
 
+def table(t):
+    head = "".join(f'<th scope="col">{esc(cell)}</th>' for cell in t["head"])
+    rows = "".join("<tr>" + "".join(f"<td>{esc(cell)}</td>" for cell in row) + "</tr>" for row in t["rows"])
+    return f'<table class="results"><caption>{esc(t["caption"])}</caption><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
+
+
 def project(p, papers):
     slug = p["slug"]
     title, subtitle, summary = (esc(p[k]) for k in ("title", "subtitle", "summary"))
@@ -94,7 +100,13 @@ def project(p, papers):
         ctas.append(f'<a class="btn" href="{url("https://doi.org/" + paper["doi"])}">@paper Read paper</a>')
     if p.get("demo"):
         ctas.append(f'<a class="btn" href="{url(p["demo"])}">Try the demo @right</a>')
-    sections = "\n".join(f'<h2>{esc(h)}</h2><p>{esc(text)}</p>' for h, text in p["sections"])
+    if p.get("report"):
+        ctas.append(f'<a class="btn" href="{url(p["report"])}">@paper Read report</a>')
+    chart = p.get("table")
+    if chart and chart["after"] not in [h for h, _ in p["sections"]]:
+        raise ValueError(f"Unknown section for the table in {slug}")
+    sections = "\n".join(f'<h2>{esc(h)}</h2><p>{esc(text)}</p>' + (table(chart) if chart and chart["after"] == h else "")
+                         for h, text in p["sections"])
     body = f"""
     <article class="article container">
       <a class="link" href="/#projects">@back All projects</a>
@@ -143,7 +155,7 @@ def build():
                    "https://orcid.org/0000-0002-9708-0670", "https://scholar.google.com/citations?user=xC5cf88AAAAJ"],
     }
     page("index.html", NAME + " | Machine Learning Engineer",
-         "Vancouver-based machine learning engineer and SFU PhD working on computer vision, image authentication and video question answering.",
+         "Vancouver-based machine learning engineer and SFU PhD working on computer vision, media integrity and long-video question answering.",
          html, head='<script type="application/ld+json">' + json.dumps(person) + '</script>')
     page("Demo.html", "Image fingerprint demo | " + NAME,
          "Compare visual fingerprints before and after changes to a photo, entirely in the browser.",

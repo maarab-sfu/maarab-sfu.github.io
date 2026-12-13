@@ -76,7 +76,7 @@ for path in ["images/lake-original.webp", "images/lake-edited.webp", "files/CV.p
 home = read("index.html")
 json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>', home)[1])
 for paper in json.loads(read("content/publications.json")):
-    if paper.get("status") == "Submitted":
+    if "status" in paper:
         part = home.split(f'id="{paper["slug"]}"')[1].split("</article>")[0]
         assert "href=" not in part, paper["slug"]
 for project in json.loads(read("content/projects.json")):
