@@ -83,7 +83,7 @@ function draw() {
 }
 
 try {
-  const response = await fetch('/media/tempo-answers.json?v=2');
+  const response = await fetch('/media/tempo-answers.json?v=3');
   if (!response.ok) throw new Error(response.status);
   const items = await response.json();
   const groups = new Map();
